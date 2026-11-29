@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafe Kita — Katalog & Dashboard Inventaris</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-cafe shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand brand-font fs-4 fw-bold" href="#home" id="nav-brand">☕ Kafe Kita</a>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span id="realtime-badge" class="badge bg-dark border border-secondary text-light px-2 py-1 small">
+                    <span class="realtime-dot offline" id="realtime-dot"></span>
+                    <span id="realtime-text">Menghubungkan...</span>
+                </span>
+                <span id="nav-admin-badge" class="badge bg-secondary-subtle text-dark px-2 py-1 d-none"></span>
+                <button type="button" id="btn-nav-home" class="btn btn-outline-warning btn-sm px-3 rounded-pill d-none">Lihat Web Pelanggan</button>
+                <button type="button" id="btn-nav-dashboard" class="btn btn-warning btn-sm px-3 rounded-pill fw-semibold d-none">Dashboard Admin</button>
+                <button type="button" id="btn-nav-login" class="btn btn-outline-warning btn-sm px-3 rounded-pill">Login Admin</button>
+                <button type="button" id="btn-nav-logout" class="btn btn-danger btn-sm px-3 rounded-pill d-none">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Global Alert -->
+    <div class="container mt-3">
+        <div id="global-alert" class="alert d-none alert-dismissible fade show border-0 shadow-sm" role="alert">
+            <span id="global-alert-text"></span>
+            <button type="button" class="btn-close" aria-label="Close" onclick="document.getElementById('global-alert').classList.add('d-none')"></button>
+        </div>
+    </div>
+
+    <!-- VIEW: HOME / KATALOG PELANGGAN -->
+    <section id="view-home">
+        <div class="hero-banner text-white mb-5 shadow-sm">
+            <div class="container text-center">
+                <span class="text-uppercase small fw-semibold text-warning">Freshly Brewed & Homemade</span>
+                <h1 class="display-4 fw-bold mt-2 mb-3">Selamat Datang di Kafe Kita</h1>
+                <p class="lead text-light opacity-75 mb-0">Nikmati racikan kopi pilihan dan hidangan spesial yang disiapkan hangat hari ini</p>
+            </div>
+        </div>
+
+        <div class="container mb-5">
+            <div class="row g-3 align-items-center mb-4">
+                <div class="col-md-6">
+                    <input type="text" id="public-search" class="form-control" placeholder="Cari menu favorit Anda...">
+                </div>
+                <div class="col-md-6 d-flex gap-2 flex-wrap justify-content-md-end" id="public-category-filters">
+                    <button type="button" class="btn btn-sm btn-dark rounded-pill px-3 filter-btn active" data-kat="Semua">Semua</button>
+                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 filter-btn" data-kat="Makanan">Makanan</button>
+                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 filter-btn" data-kat="Minuman">Minuman</button>
+                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 filter-btn" data-kat="Snack">Snack</button>
+                </div>
+            </div>
+
+            <div class="row" id="public-menu-grid">
+                <div class="col-12 text-center py-5 text-muted">Memuat katalog menu...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEW: LOGIN -->
+    <section id="view-login" class="d-none py-5">
+        <div class="container">
+            <div class="card auth-card shadow-lg border-0 mx-auto">
+                <div class="row g-0">
+                    <div class="col-md-6 d-none d-md-flex auth-cover-login text-white p-5 flex-column justify-content-between">
+                        <div><span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-semibold">Admin Portal</span></div>
+                        <div>
+                            <h3 class="brand-font fw-bold mb-2">☕ Kafe Kita</h3>
+                            <p class="small text-light opacity-75 mb-0">Kelola daftar menu, stok harian, dan harga sajian terbaik dengan sinkronisasi real-time ke aplikasi Flutter.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 bg-white p-4 p-md-5 d-flex flex-column justify-content-center">
+                        <div class="mb-4">
+                            <h3 class="brand-font fw-bold mb-1">Selamat Datang</h3>
+                            <p class="text-muted small mb-0">Masuk ke akun admin untuk mengelola menu kafe</p>
+                        </div>
+                        <div id="login-error" class="alert alert-danger py-2 small rounded-3 border-0 d-none"></div>
+                        <form id="form-login">
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Username</label>
+                                <input type="text" id="login-username" class="form-control" placeholder="Masukkan username admin" autocomplete="username" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-semibold">Password</label>
+                                <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                            </div>
+                            <button type="submit" id="btn-login-submit" class="btn btn-espresso w-100 mb-3">Masuk Dashboard</button>
+                        </form>
+                        <div class="text-center small mt-2">
+                            <p class="text-muted mb-2">Belum punya akun admin? <a href="#register" class="link-caramel text-decoration-none">Daftar di sini</a></p>
+                            <a href="#home" class="text-secondary text-decoration-none">← Kembali ke Halaman Pelanggan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEW: REGISTER -->
+    <section id="view-register" class="d-none py-5">
+        <div class="container">
+            <div class="card auth-card shadow-lg border-0 mx-auto">
+                <div class="row g-0">
+                    <div class="col-md-6 d-none d-md-flex auth-cover-register text-white p-5 flex-column justify-content-between">
+                        <div><span class="badge bg-light text-dark px-3 py-2 rounded-pill fw-semibold">Registrasi Staf</span></div>
+                        <div>
+                            <h3 class="brand-font fw-bold mb-2">☕ Kafe Kita</h3>
+                            <p class="small text-light opacity-75 mb-0">Buat akun pengelola baru yang otomatis bisa digunakan di Web & Aplikasi Flutter.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 bg-white p-4 p-md-5 d-flex flex-column justify-content-center">
+                        <div class="mb-4">
+                            <h3 class="brand-font fw-bold mb-1">Buat Akun Admin</h3>
+                            <p class="text-muted small mb-0">Lengkapi data di bawah untuk mendaftarkan pengelola baru</p>
+                        </div>
+                        <div id="register-error" class="alert alert-danger py-2 small rounded-3 border-0 d-none"></div>
+                        <form id="form-register">
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Username Baru</label>
+                                <input type="text" id="register-username" class="form-control" placeholder="Ketik username baru" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-semibold">Password Baru</label>
+                                <input type="password" id="register-password" class="form-control" placeholder="Buat password yang aman" required>
+                            </div>
+                            <button type="submit" id="btn-register-submit" class="btn btn-caramel w-100 mb-3">Daftar Sekarang</button>
+                        </form>
+                        <div class="text-center small mt-2">
+                            <p class="text-muted mb-2">Sudah punya akun? <a href="#login" class="link-caramel text-decoration-none">Login di sini</a></p>
+                            <a href="#home" class="text-secondary text-decoration-none">← Kembali ke Halaman Pelanggan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEW: DASHBOARD ADMIN -->
+    <section id="view-dashboard" class="d-none py-4">
+        <div class="container">
+            <div class="row">
+                <!-- Form Tambah Menu -->
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm border-0 rounded-3">
+                        <div class="card-header text-white fw-semibold" style="background-color: #4A3222;">Tambah Menu Baru</div>
+                        <div class="card-body">
+                            <form id="form-add-menu">
+                                <div class="mb-3">
+                                    <label class="form-label">Nama Menu</label>
+                                    <input type="text" id="add-nama" class="form-control" placeholder="Contoh: Es Kopi Susu" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Kategori</label>
+                                    <select id="add-kategori" class="form-select" required>
+                                        <option value="Makanan">Makanan</option>
+                                        <option value="Minuman">Minuman</option>
+                                        <option value="Snack">Snack</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Harga (Rp)</label>
+                                    <input type="number" id="add-harga" class="form-control" placeholder="Contoh: 18000" min="1" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Stok Awal</label>
+                                    <input type="number" id="add-stok" class="form-control" placeholder="Contoh: 25" min="0" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Foto Menu (JPG/PNG/WEBP)</label>
+                                    <input type="file" id="add-gambar" class="form-control" accept="image/jpeg,image/png,image/webp">
+                                </div>
+                                <button type="submit" id="btn-add-submit" class="btn text-white w-100 fw-semibold" style="background-color: #C88A55;">Simpan ke Supabase</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Inventaris -->
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+                        <div class="card-header text-white fw-semibold d-flex justify-content-between align-items-center" style="background-color: #2C1E16;">
+                            <span>Daftar Inventaris Menu</span>
+                            <button type="button" id="btn-refresh-admin" class="btn btn-sm btn-outline-light">Muat Ulang</button>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 text-center align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Foto</th>
+                                            <th class="text-start">Nama Menu</th>
+                                            <th>Kategori</th>
+                                            <th>Harga</th>
+                                            <th>Stok</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-menu-tbody">
+                                        <tr>
+                                            <td colspan="7" class="py-4 text-muted">Memuat data inventaris...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Edit Menu -->
+    <div class="modal fade" id="modalEdit" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header text-white" style="background-color: #2C1E16;">
+                    <h5 class="modal-title fw-bold">Edit Stok & Detail Menu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form-edit-menu">
+                    <div class="modal-body">
+                        <input type="hidden" id="edit-id">
+                        <input type="hidden" id="edit-old-gambar">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Update Stok Tersedia</label>
+                            <input type="number" id="edit-stok" class="form-control form-control-lg border-warning" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nama Menu</label>
+                            <input type="text" id="edit-nama" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kategori</label>
+                            <select id="edit-kategori" class="form-select" required>
+                                <option value="Makanan">Makanan</option>
+                                <option value="Minuman">Minuman</option>
+                                <option value="Snack">Snack</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Harga (Rp)</label>
+                            <input type="number" id="edit-harga" class="form-control" min="1" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Ganti Foto Menu (Opsional)</label>
+                            <input type="file" id="edit-gambar" class="form-control" accept="image/jpeg,image/png,image/webp">
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" id="btn-edit-submit" class="btn text-white fw-semibold" style="background-color: #C88A55;">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>

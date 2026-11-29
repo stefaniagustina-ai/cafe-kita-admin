@@ -1,0 +1,26 @@
+# Dependensi PHP & Node
+vendor/
+node_modules/
+
+# File sementara / scratch
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# File upload gambar lokal (tidak di-commit, foto ada di Supabase Storage)
+uploads/
+
+# File test scratch
+scratch/
+
+# PHP session lokal
+sess_*
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Vercel
+.vercel/

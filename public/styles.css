@@ -1,0 +1,106 @@
+body {
+    background-color: #FAF7F2;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #2C1E16;
+}
+
+h1, .brand-font {
+    font-family: 'Playfair Display', serif;
+}
+
+.navbar-cafe {
+    background-color: #2C1E16;
+}
+
+.hero-banner {
+    background: linear-gradient(rgba(28, 18, 12, 0.72), rgba(28, 18, 12, 0.78)),
+                url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    padding: 85px 0;
+}
+
+.menu-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-menu {
+    background-color: #FFFFFF;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-menu:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(44, 30, 22, 0.12) !important;
+}
+
+.badge-kategori {
+    background-color: #F3E5D8;
+    color: #7A4B2A;
+    font-weight: 600;
+}
+
+.harga-text {
+    color: #B46A34;
+}
+
+.auth-card {
+    max-width: 880px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.auth-cover-login {
+    background: linear-gradient(rgba(44, 30, 22, 0.55), rgba(44, 30, 22, 0.85)),
+                url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+    min-height: 460px;
+}
+
+.auth-cover-register {
+    background: linear-gradient(rgba(44, 30, 22, 0.55), rgba(44, 30, 22, 0.85)),
+                url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+    min-height: 460px;
+}
+
+.btn-espresso {
+    background-color: #2C1E16;
+    color: #FFFFFF;
+    padding: 0.75rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-espresso:hover {
+    background-color: #4A3222;
+    color: #FFFFFF;
+}
+
+.btn-caramel {
+    background-color: #C88A55;
+    color: #FFFFFF;
+    padding: 0.75rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-caramel:hover {
+    background-color: #B46A34;
+    color: #FFFFFF;
+}
+
+.link-caramel {
+    color: #B46A34;
+    font-weight: 600;
+}
+
+.realtime-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    margin-right: 6px;
+}
+
+.realtime-dot.offline {
+    background-color: #f59e0b;
+}
